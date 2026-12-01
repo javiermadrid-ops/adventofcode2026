@@ -1,0 +1,6 @@
+vendor/
+.phpunit.cache/
+.phpunit.result.cache
+# Advent of Code asks not to share your puzzle inputs
+inputs/*.txt
+.idea/

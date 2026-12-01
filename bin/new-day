@@ -1,0 +1,32 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+// Usage: php bin/new-day 3   → src/Day03/Solution.php and tests/Day03/SolutionTest.php
+
+$day = (int) ($argv[1] ?? 0);
+if ($day < 1 || $day > 25) {
+    fwrite(STDERR, "Usage: php bin/new-day <day 1-25>\n");
+    exit(1);
+}
+
+$root = dirname(__DIR__);
+$dd = sprintf('%02d', $day);
+$targets = [
+    "$root/templates/Solution.php.tpl" => "$root/src/Day$dd/Solution.php",
+    "$root/templates/SolutionTest.php.tpl" => "$root/tests/Day$dd/SolutionTest.php",
+];
+
+foreach ($targets as $template => $target) {
+    if (file_exists($target)) {
+        echo "skip   ", substr($target, strlen($root) + 1), " (exists)\n";
+        continue;
+    }
+    @mkdir(dirname($target), 0777, true);
+    file_put_contents($target, strtr(file_get_contents($template), ['{{DD}}' => $dd, '{{D}}' => (string) $day]));
+    echo "create ", substr($target, strlen($root) + 1), "\n";
+}
+
+echo "Puzzle: https://adventofcode.com/2026/day/$day\n";
+echo "Input:  php bin/fetch-input $day   (or save it as inputs/day$dd.txt)\n";

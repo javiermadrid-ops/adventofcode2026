@@ -1,0 +1,28 @@
+{
+    "name": "team/advent-of-code-2026",
+    "description": "Advent of Code 2026 solutions in PHP",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.4"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Aoc2026\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Aoc2026\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

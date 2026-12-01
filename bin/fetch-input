@@ -1,0 +1,35 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+// Usage: AOC_SESSION=... php bin/fetch-input 3   → inputs/day03.txt
+// AOC_SESSION is the value of the "session" cookie of adventofcode.com (browser dev tools → Storage → Cookies).
+
+$day = (int) ($argv[1] ?? 0);
+$session = getenv('AOC_SESSION') ?: '';
+if ($day < 1 || $day > 25 || $session === '') {
+    fwrite(STDERR, "Usage: AOC_SESSION=<cookie> php bin/fetch-input <day 1-25>\n");
+    exit(1);
+}
+
+$target = sprintf('%s/inputs/day%02d.txt', dirname(__DIR__), $day);
+if (file_exists($target)) {
+    echo "Already there: inputs/", basename($target), "\n"; // do not hit the server twice
+    exit(0);
+}
+
+$context = stream_context_create(['http' => [
+    'header' => "Cookie: session=$session\r\nUser-Agent: " . (getenv('AOC_USER_AGENT') ?: 'aoc2026-php') . "\r\n",
+    'ignore_errors' => true,
+]]);
+$body = file_get_contents("https://adventofcode.com/2026/day/$day/input", false, $context);
+$status = (int) explode(' ', $http_response_header[0] ?? 'HTTP/1.1 0')[1];
+
+if ($status !== 200 || $body === false) {
+    fwrite(STDERR, "HTTP $status: " . trim((string) $body) . "\n");
+    exit(1);
+}
+
+file_put_contents($target, $body);
+echo "Saved inputs/", basename($target), "\n";

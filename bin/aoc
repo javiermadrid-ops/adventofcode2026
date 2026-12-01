@@ -1,0 +1,34 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+// Usage: php bin/aoc 3 [1|2] [path/to/input.txt]   → runs day 3 on inputs/day03.txt
+
+require dirname(__DIR__) . '/vendor/autoload.php';
+
+ini_set('memory_limit', '-1');
+
+$day = (int) ($argv[1] ?? 0);
+$parts = isset($argv[2]) ? [(int) $argv[2]] : [1, 2];
+$dd = sprintf('%02d', $day);
+$file = $argv[3] ?? dirname(__DIR__) . "/inputs/day$dd.txt";
+$class = "Aoc2026\\Day$dd\\Solution";
+
+if (!class_exists($class)) {
+    fwrite(STDERR, "No $class. Create it with: php bin/new-day $day\n");
+    exit(1);
+}
+if (!is_file($file)) {
+    fwrite(STDERR, "No input at $file. Get it with: php bin/fetch-input $day\n");
+    exit(1);
+}
+
+$input = file_get_contents($file);
+$puzzle = new $class();
+
+foreach ($parts as $part) {
+    $start = hrtime(true);
+    $answer = $puzzle->{"part$part"}($input);
+    printf("Day %d part %d: %s  (%.1f ms)\n", $day, $part, $answer, (hrtime(true) - $start) / 1e6);
+}
