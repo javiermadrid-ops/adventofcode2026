@@ -10,35 +10,40 @@ use PHPUnit\Framework\TestCase;
 
 final class SolutionTest extends TestCase
 {
-    // Hand-made example, every number with a different frequency so there are no ties:
-    // 7 ×5, 3 ×4, 2 ×3, 10 ×2, 6 ×1
+    // Example from the puzzle text. Frequencies: 57 ×6, 43 ×5, 76 ×4, 78 ×3, 45 ×2, 55 ×1
     private const string EXAMPLE = <<<'TXT'
-        7
-        3
-        7
-        2
-        10
-        3
-        7
-        6
-        2
-        3
-        7
-        10
-        2
-        3
-        7
+        57
+        57
+        55
+        57
+        76
+        78
+        57
+        45
+        43
+        78
+        43
+        76
+        43
+        78
+        57
+        45
+        57
+        76
+        43
+        43
+        76
         TXT;
 
     #[Test]
     public function part1MultipliesTheThreeMostFrequentNumbers(): void
     {
-        self::assertSame(7 * 3 * 2, new Solution()->part1(self::EXAMPLE));
+        self::assertSame(57 * 43 * 76, new Solution()->part1(self::EXAMPLE));
     }
 
     #[Test]
     public function part2MultipliesTheThreeLeastFrequentNumbers(): void
     {
-        self::assertSame(6 * 10 * 2, new Solution()->part2(self::EXAMPLE));
+        self::assertSame(55 * 45 * 78, new Solution()->part2(self::EXAMPLE));
     }
 }
