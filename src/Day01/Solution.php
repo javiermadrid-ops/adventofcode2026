@@ -12,7 +12,7 @@ use Aoc2026\Puzzle;
  */
 final class Solution implements Puzzle
 {
-    /** The three most frequent numbers, most frequent first, as "a,b,c". */
+    /** The product of the three most frequent numbers. */
     public function part1(string $input): int|string
     {
         $counts = [];
@@ -22,11 +22,18 @@ final class Solution implements Puzzle
 
         arsort($counts);
 
-        return implode(',', array_slice(array_keys($counts), 0, 3));
+        return array_product(array_slice(array_keys($counts), 0, 3));
     }
 
     public function part2(string $input): int|string
     {
-        return 0;
+        $counts = [];
+        foreach (Input::ints($input) as $number) {
+            $counts[$number] = ($counts[$number] ?? 0) + 1;
+        }
+
+        asort($counts);
+
+        return array_product(array_slice(array_keys($counts), 0, 3));
     }
 }
