@@ -9,6 +9,12 @@ namespace Aoc2026;
  */
 final class Input
 {
+    /** The whole input as one string, without surrounding whitespace or the trailing newline */
+    public static function string(string $input): string
+    {
+        return trim(str_replace("\r\n", "\n", $input));
+    }
+
     /** @return list<string> non-empty lines, without the trailing newline */
     public static function lines(string $input): array
     {
